@@ -1,0 +1,9 @@
+# Segredos e ambiente
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
