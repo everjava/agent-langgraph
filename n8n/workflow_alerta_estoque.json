@@ -1,0 +1,204 @@
+{
+  "name": "Alerta de estoque baixo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "estoque-baixo",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000001",
+      "name": "Webhook estoque baixo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-320, 0],
+      "webhookId": "estoque-baixo"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "evento",
+              "value": "={{ $json.body.evento }}",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "codigo",
+              "value": "={{ $json.body.produto.codigo }}",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "nome",
+              "value": "={{ $json.body.produto.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "f4",
+              "name": "quantidade_atual",
+              "value": "={{ $json.body.produto.quantidade_atual }}",
+              "type": "number"
+            },
+            {
+              "id": "f5",
+              "name": "estoque_minimo",
+              "value": "={{ $json.body.produto.estoque_minimo }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000002",
+      "name": "Extrair dados do evento",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-80, 0]
+    },
+    {
+      "parameters": {
+        "url": "=http://host.docker.internal:8000/produtos/{{ $json.codigo }}",
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000003",
+      "name": "Verificar produto na API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [160, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.quantidade_atual }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000004",
+      "name": "Estoque zerado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [400, 0]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "alerta",
+              "value": "={{ 'ESGOTADO: ' + $json.nome + ' (' + $json.codigo + ') está com estoque zerado (mínimo: ' + $json.estoque_minimo + ').' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000005",
+      "name": "Mensagem esgotado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [640, -100]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m2",
+              "name": "alerta",
+              "value": "={{ 'ATENÇÃO: ' + $json.nome + ' (' + $json.codigo + ') está com estoque baixo: ' + $json.quantidade_atual + ' unidade(s); mínimo: ' + $json.estoque_minimo + '.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a7a100-0000-4000-8000-000000000006",
+      "name": "Mensagem estoque baixo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [640, 100]
+    }
+  ],
+  "connections": {
+    "Webhook estoque baixo": {
+      "main": [
+        [
+          {
+            "node": "Extrair dados do evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair dados do evento": {
+      "main": [
+        [
+          {
+            "node": "Verificar produto na API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar produto na API": {
+      "main": [
+        [
+          {
+            "node": "Estoque zerado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Estoque zerado?": {
+      "main": [
+        [
+          {
+            "node": "Mensagem esgotado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mensagem estoque baixo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
