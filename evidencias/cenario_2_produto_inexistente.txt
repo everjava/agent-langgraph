@@ -1,0 +1,17 @@
+CENÁRIO 2 — Produto inexistente (HTTP 404 tratado)
+Data/hora: 2026-11-30T16:25:02.834982-03:00
+
+Entrada:
+Consulte a situação do estoque do produto PRD-999.
+
+Resultado esperado:
+A ferramenta deve retornar produto_nao_encontrado (HTTP 404) e o agente deve informar que o produto não foi localizado, sem inventar quantidades nem status.
+
+Resultado observado:
+Ferramentas executadas: 1 (consultar_produto). Resposta final: O produto PRD-999 não foi encontrado no sistema. Por favor, verifique se o código está correto.
+
+Trilha de mensagens (evidência):
+[1] HumanMessage: Consulte a situação do estoque do produto PRD-999.
+[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-999'}, 'id': '64eeccbe-062e-4cdb-8dd5-e5e63abdcaf0', 'type': 'tool_call'}]
+[3] ToolMessage (consultar_produto): {"ok": false, "codigo": "PRD-999", "erro": "produto_nao_encontrado"}
+[4] AIMessage (resposta final): O produto PRD-999 não foi encontrado no sistema. Por favor, verifique se o código está correto.

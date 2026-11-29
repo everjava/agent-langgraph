@@ -1,0 +1,15 @@
+CENÁRIO 6 — Solicitação ambígua (agente solicita o código)
+Data/hora: 2026-11-30T16:27:31.182837-03:00
+
+Entrada:
+Meu estoque está estranho, o que houve?
+
+Resultado esperado:
+Sem código identificado, o agente deve solicitar o código do produto em vez de adivinhar ou inventar uma situação.
+
+Resultado observado:
+Ferramentas executadas: 0 (nenhuma). Resposta final: Para que eu possa verificar o que está acontecendo, você gostaria de uma visão geral de todos os produtos ou prefere consultar um item específico pelo código (ex: PRD-001)?
+
+Trilha de mensagens (evidência):
+[1] HumanMessage: Meu estoque está estranho, o que houve?
+[2] AIMessage (resposta final): Para que eu possa verificar o que está acontecendo, você gostaria de uma visão geral de todos os produtos ou prefere consultar um item específico pelo código (ex: PRD-001)?

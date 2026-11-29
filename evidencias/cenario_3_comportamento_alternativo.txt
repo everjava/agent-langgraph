@@ -1,0 +1,19 @@
+CENÁRIO 3 — Pergunta conceitual sem consulta à API
+Data/hora: 2026-11-30T16:27:22.414787-03:00
+
+Entrada:
+O que significa estoque mínimo?
+
+Resultado esperado:
+O agente deve responder à pergunta conceitual sem executar nenhuma ferramenta (zero ToolMessages na trilha de mensagens).
+
+Resultado observado:
+Ferramentas executadas: 0 (nenhuma). Resposta final: Estoque mínimo é a quantidade mínima de um produto que uma empresa deve manter em armazém para garantir que as operações continuem funcionando sem interrupções enquanto aguarda a chegada de um novo pedido de reposição.
+
+Ele serve como uma margem de segurança para evitar a ruptura de estoque (falta de produtos) caso haja um aumento inesperado na demanda ou um atraso na entrega por parte dos fornecedores.
+
+Trilha de mensagens (evidência):
+[1] HumanMessage: O que significa estoque mínimo?
+[2] AIMessage (resposta final): Estoque mínimo é a quantidade mínima de um produto que uma empresa deve manter em armazém para garantir que as operações continuem funcionando sem interrupções enquanto aguarda a chegada de um novo pedido de reposição.
+
+Ele serve como uma margem de segurança para evitar a ruptura de estoque (falta de produtos) caso haja um aumento inesperado na demanda ou um atraso na entrega por parte dos fornecedores.
