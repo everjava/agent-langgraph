@@ -202,10 +202,10 @@ Webhook (POST /estoque-baixo) → Edit Fields (extrai codigo, nome, quantidades)
 
 **Teste manual (sem o agente):**
 
-```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:5678/webhook/estoque-baixo" -Method Post `
-  -ContentType "application/json" `
-  -Body '{"evento":"estoque_baixo","produto":{"codigo":"PRD-001","nome":"Mouse sem fio","quantidade_atual":5,"estoque_minimo":10,"situacao":"baixo"}}'
+```bash
+curl -X POST "http://127.0.0.1:5678/webhook/estoque-baixo" \
+  -H "Content-Type: application/json" \
+  -d '{"evento":"estoque_baixo","produto":{"codigo":"PRD-001","nome":"Mouse sem fio","quantidade_atual":5,"estoque_minimo":10,"situacao":"baixo"}}'
 ```
 
 **Resiliência:** se o n8n estiver parado (workflow inativo responde 404), o envio
