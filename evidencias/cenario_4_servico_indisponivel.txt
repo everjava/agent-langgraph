@@ -1,5 +1,5 @@
 CENÁRIO 4 — Serviço indisponível (HTTP 503 simulado pela API em PRD-503)
-Data/hora: 2026-11-30T16:27:26.469112-03:00
+Data/hora: 2026-11-30T17:02:00.304412-03:00
 
 Entrada:
 Consulte a situação do estoque do produto PRD-503.
@@ -12,6 +12,6 @@ Ferramentas executadas: 1 (consultar_produto). Resposta final: O serviço de con
 
 Trilha de mensagens (evidência):
 [1] HumanMessage: Consulte a situação do estoque do produto PRD-503.
-[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-503'}, 'id': '46969880-6b1c-4427-b6c4-5cf206a36b98', 'type': 'tool_call'}]
+[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-503'}, 'id': 'fc20cc1d-9026-49bd-b55b-b40c9dc28775', 'type': 'tool_call'}]
 [3] ToolMessage (consultar_produto): {"ok": false, "codigo": "PRD-503", "erro": "servico_indisponivel"}
 [4] AIMessage (resposta final): O serviço de consulta está indisponível no momento. Por favor, tente novamente mais tarde.

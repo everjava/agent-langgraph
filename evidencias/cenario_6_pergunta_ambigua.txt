@@ -1,5 +1,5 @@
 CENÁRIO 6 — Solicitação ambígua (agente solicita o código)
-Data/hora: 2026-11-30T16:27:31.182837-03:00
+Data/hora: 2026-11-30T17:03:05.921551-03:00
 
 Entrada:
 Meu estoque está estranho, o que houve?

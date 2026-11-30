@@ -1,5 +1,5 @@
 CENÁRIO 5 — Código fora do formato (validação antes da chamada HTTP)
-Data/hora: 2026-11-30T16:27:30.369505-03:00
+Data/hora: 2026-11-30T17:02:38.735931-03:00
 
 Entrada:
 Consulte a situação do estoque do produto PRD-12.
@@ -12,6 +12,6 @@ Ferramentas executadas: 1 (consultar_produto). Resposta final: O produto com o c
 
 Trilha de mensagens (evidência):
 [1] HumanMessage: Consulte a situação do estoque do produto PRD-12.
-[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-12'}, 'id': '7930c8d4-cf87-47dc-b116-d51a3e08b3de', 'type': 'tool_call'}]
+[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-12'}, 'id': 'ad2c56a2-c323-49fa-8b04-da5d4ce492d7', 'type': 'tool_call'}]
 [3] ToolMessage (consultar_produto): {"ok": false, "codigo": "PRD-12", "erro": "codigo_invalido"}
 [4] AIMessage (resposta final): O produto com o código PRD-12 não foi encontrado. Por favor, verifique se o código está correto e tente novamente.

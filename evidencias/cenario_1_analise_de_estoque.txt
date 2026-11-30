@@ -1,5 +1,5 @@
 CENÁRIO 1 — Análise de estoque (produto existente)
-Data/hora: 2026-11-30T16:24:59.251692-03:00
+Data/hora: 2026-11-30T17:01:19.639317-03:00
 
 Entrada:
 Consulte a situação do estoque do produto PRD-001 e diga se precisa de atenção.
@@ -15,7 +15,7 @@ Ferramentas executadas: 1 (consultar_produto). Resposta final: O produto PRD-001
 
 Trilha de mensagens (evidência):
 [1] HumanMessage: Consulte a situação do estoque do produto PRD-001 e diga se precisa de atenção.
-[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-001'}, 'id': 'cd85e31b-8576-497f-8f1f-2626fac4cbe7', 'type': 'tool_call'}]
+[2] AIMessage (tool_calls): [{'name': 'consultar_produto', 'args': {'codigo': 'PRD-001'}, 'id': 'f0a3773d-a229-4854-8a07-679dd1eb96f0', 'type': 'tool_call'}]
 [3] ToolMessage (consultar_produto): {"ok": true, "produto": {"codigo": "PRD-001", "nome": "Mouse sem fio", "categoria": "Periféricos", "quantidade_atual": 5, "estoque_minimo": 10, "unidade": "un"}}
 [4] AIMessage (resposta final): O produto PRD-001 (Mouse sem fio) está com **estoque baixo** e exige atenção.
 

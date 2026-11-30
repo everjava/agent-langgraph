@@ -1,5 +1,5 @@
 CENÁRIO 7 — Visão geral por categoria (segunda ferramenta)
-Data/hora: 2026-11-30T16:28:41.540780-03:00
+Data/hora: 2026-11-30T17:04:45.037918-03:00
 
 Entrada:
 Liste os produtos da categoria Papelaria e diga se algum exige atenção.
@@ -15,7 +15,7 @@ Ferramentas executadas: 1 (listar_produtos). Resposta final: Na categoria Papela
 
 Trilha de mensagens (evidência):
 [1] HumanMessage: Liste os produtos da categoria Papelaria e diga se algum exige atenção.
-[2] AIMessage (tool_calls): [{'name': 'listar_produtos', 'args': {'categoria': 'Papelaria'}, 'id': 'bf8b6a8c-d8d4-45d8-9afe-bb5893635a1b', 'type': 'tool_call'}]
+[2] AIMessage (tool_calls): [{'name': 'listar_produtos', 'args': {'categoria': 'Papelaria'}, 'id': '2834b685-56b5-4f4b-b7f1-1ff771c82e7f', 'type': 'tool_call'}]
 [3] ToolMessage (listar_produtos): {"ok": true, "total": 2, "produtos": [{"codigo": "PRD-005", "nome": "Papel sulfite A4", "categoria": "Papelaria", "quantidade_atual": 30, "estoque_minimo": 30, "unidade": "pct"}, {"codigo": "PRD-006", "nome": "Caneta esferográfica azul", "categoria": "Papelaria", "quantidade_atual": 200, "estoque_minimo": 50, "unidade": "un"}]}
 [4] AIMessage (resposta final): Na categoria Papelaria, temos os seguintes produtos:
 

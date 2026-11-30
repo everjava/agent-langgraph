@@ -11,7 +11,7 @@ import re
 
 import httpx
 from langchain.tools import tool
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 BASE_URL = os.getenv("ESTOQUE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 TIMEOUT = float(os.getenv("ESTOQUE_TIMEOUT_SEGUNDOS", "5"))

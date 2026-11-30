@@ -36,7 +36,7 @@ def agente_node(state: MessagesState):
 def criar_grafo():
     builder = StateGraph(MessagesState)
     builder.add_node("agente", agente_node)
-    builder.add_node("consulta", ToolNode(ferramentas))
+    builder.add_node("consulta", ToolNode(ferramentas))# ferramentas= tools.consultar_produto(), tools.listar_produtos()
     builder.add_edge(START, "agente")
     builder.add_conditional_edges(
         "agente", tools_condition, {"tools": "consulta", "__end__": END}

@@ -1,7 +1,7 @@
 """CLI do agente de análise de estoque.
 
-Eu recebo a pergunta, executo o grafo e mostro a resposta final (messages[-1]);
-com --trilha, eu exibo a trilha completa de mensagens como evidência.
+recebe a pergunta, executo o grafo e mostro a resposta final (messages[-1]);
+com --trilha, exibe a trilha completa de mensagens como evidência.
 
 Uso:
     python main.py "Qual a situação do estoque do PRD-001?"
@@ -53,6 +53,8 @@ def situacoes_de_atencao(saida: dict) -> list[dict]:
 
 
 def _imprimir_trilha(saida: dict) -> None:
+    """ Imprime trilha de execução para acompanhar melhor o fluxo
+    """
     print("\n--- trilha de mensagens ---")
     for i, mensagem in enumerate(saida["messages"], start=1):
         if isinstance(mensagem, HumanMessage):
@@ -98,7 +100,7 @@ def main() -> None:
         return
     while True:
         try:
-            pergunta = input("Pergunta (vazio para sair): ").strip()
+            pergunta = input("Pergunta (enter vazio para sair): ").strip()
         except (EOFError, KeyboardInterrupt):
             break
         if not pergunta:
